@@ -1,8 +1,10 @@
 {
   "repository": "developer-systems-studio",
   "title": "Developer Systems Studio",
+  "version": "1.0.0",
   "master_skill": "developer-systems-studio",
   "discoverable_skills": 1,
+  "index_file": "references/INDEX.md",
   "internal_modules": [
     "programming-language-engineer.md",
     "compiler-engineer.md",
@@ -13,14 +15,19 @@
     "blockchain-engineer.md",
     "human-centered-product-design.md",
     "design-quality-critic.md",
-    "product-experience-engineer.md",
-    "INDEX.md"
+    "product-experience-engineer.md"
   ],
   "module_count": 10,
+  "templates": [
+    "templates/delivery-report.md",
+    "templates/decision-log.md",
+    "templates/project-brief.yaml"
+  ],
   "human_centered_modules": [
     "human-centered-product-design",
     "design-quality-critic",
     "product-experience-engineer"
   ],
+  "supported_agents": ["antigravity", "claude-code", "codex", "cursor", "vscode-copilot", "opencode", "gemini-cli", "windsurf"],
   "note": "Internal modules are reference playbooks, not separate discoverable skills."
 }

@@ -1,4 +1,4 @@
-# Internal module: database-internals-engineer
+## Internal module: database-internals-engineer
 
 > Adapted from the original `database-internals-engineer` engineering playbook. This file is an internal reference, not a separately discoverable skill.
 
@@ -33,14 +33,13 @@ Internal architecture, data format notes, query plan, correctness tests, benchma
 ## Quality gates
 Durability claims are proven by recovery tests; performance results are reproducible.
 
-## Handoffs and collaboration
-Coordinate with: database-engineer, distributed-systems-engineer, compiler-engineer. Load another skill only when its distinct responsibility is needed. Keep the boundary between this skill and collaborators explicit.
+## Verification & quality gates
+- Conformance test suites: ACID invariants (atomicity, consistency, isolation, durability) tested at the declared isolation level; corruption detection verified on page reads.
+- Fuzzing/property-based tests: randomized read/write/delete/abort workloads with consistency-invariant checking; linearizability verified where claimed.
+- Sanitizers: ASan, UBSan, and TSan on the storage engine and recovery harness; Miri-style checks for unsafe page/buffer logic in tests.
+- Deterministic benchmarks: throughput and latency on a declared workload; page-cache hit rate and WAL write amplification measured and reported.
+- ABI/memory invariants: on-disk page format versioned with backward compatibility; buffer pool bounded with no leaked pages or WAL segments.
+- Crash recovery: power-loss and crash injection at WAL/checkpoint boundaries; recovery restores the last consistent committed state with no data loss beyond the committed window.
 
-## Operating rules
-- Inspect the existing project instructions, code, configuration, and conventions before proposing changes.
-- Do not invent tools, APIs, model IDs, capabilities, test results, citations, or completed artifacts. Verify them.
-- Prefer the smallest maintainable implementation that satisfies the stated requirements.
-- Preserve existing working behavior; identify breaking changes and migration needs before making them.
-- Protect credentials and personal data. Use environment variables or a secret manager; never put secrets in source files, prompts, logs, or generated examples.
-- Ask for approval before paid services, production changes, external publication, destructive actions, or large batch jobs.
-- Report exactly what changed, what was tested, test results, and what remains unverified.
+## Handoffs and collaboration
+Coordinate with: compiler-engineer. Load another skill only when its distinct responsibility is needed. Keep the boundary between this skill and collaborators explicit.

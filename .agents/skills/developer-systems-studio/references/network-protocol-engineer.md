@@ -1,4 +1,4 @@
-# Internal module: network-protocol-engineer
+## Internal module: network-protocol-engineer
 
 > Adapted from the original `network-protocol-engineer` engineering playbook. This file is an internal reference, not a separately discoverable skill.
 
@@ -33,14 +33,13 @@ Protocol specification, state machine, reference implementation, interoperabilit
 ## Quality gates
 Protocol is documented, bounded, versionable, and robust against malformed inputs.
 
-## Handoffs and collaboration
-Coordinate with: distributed-systems-engineer, operating-system-engineer, api-engineer. Load another skill only when its distinct responsibility is needed. Keep the boundary between this skill and collaborators explicit.
+## Verification & quality gates
+- Conformance test suites: protocol specification with state machine; interoperability suite between independent implementations; version negotiation tested across versions.
+- Fuzzing/property-based tests: malformed frame and encoding fuzzing; model-based testing of state-machine transitions; malformed input never crashes a peer.
+- Sanitizers: ASan, UBSan, and TSan on the parser and connection logic; Miri-style checks in test harnesses.
+- Deterministic benchmarks: handshake, throughput, and latency on fixed message sizes; memory and file-descriptor bounds enforced under load.
+- Robustness invariants: message size bounds enforced, no unbounded buffering, timeouts applied to every connection.
+- Auth boundaries: authentication and replay protection matched to the threat model; secrets never logged or transmitted in the clear.
 
-## Operating rules
-- Inspect the existing project instructions, code, configuration, and conventions before proposing changes.
-- Do not invent tools, APIs, model IDs, capabilities, test results, citations, or completed artifacts. Verify them.
-- Prefer the smallest maintainable implementation that satisfies the stated requirements.
-- Preserve existing working behavior; identify breaking changes and migration needs before making them.
-- Protect credentials and personal data. Use environment variables or a secret manager; never put secrets in source files, prompts, logs, or generated examples.
-- Ask for approval before paid services, production changes, external publication, destructive actions, or large batch jobs.
-- Report exactly what changed, what was tested, test results, and what remains unverified.
+## Handoffs and collaboration
+Coordinate with: operating-system-engineer. Load another skill only when its distinct responsibility is needed. Keep the boundary between this skill and collaborators explicit.

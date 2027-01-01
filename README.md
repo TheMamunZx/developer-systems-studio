@@ -2,11 +2,11 @@
 
 <div align="center">
 
-![Master Skill](https://img.shields.io/badge/Master_Skill-1-C5D0DC?style=flat-square) ![Internal Modules](https://img.shields.io/badge/Internal_Modules-10-9BA8B7?style=flat-square) ![Claude Code](https://img.shields.io/badge/Claude_Code-Compatible-5865F2?style=flat-square) ![OpenCode](https://img.shields.io/badge/OpenCode-Compatible-00A67E?style=flat-square)
+![CI](https://github.com/TheMamunZx/developer-systems-studio/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square) ![Version](https://img.shields.io/badge/Version-v1.0.0-blue?style=flat-square) ![Supported Agents](https://img.shields.io/badge/Supported%20Agents-8-5865F2?style=flat-square)
 
 **Engineer foundational developer systems: programming languages, compilers, operating systems, browsers, databases, networks, and blockchain infrastructure**
 
-[Quick Start](#quick-start) • [Architecture](#master-skill-architecture) • [Modules](#internal-specialist-modules) • [Installation](#claude-code-installation) • [Documentation](#documentation-and-resources)
+[Quick Start](#quick-start) • [Architecture](#master-skill-architecture) • [Modules](#internal-specialist-modules) • [Multi-Agent Installation](#multi-agent-installation) • [Documentation](#documentation-and-resources)
 
 </div>
 
@@ -36,8 +36,8 @@ This is an agent-driven engineering system, not prebuilt software. It guides des
 | **Internal Modules** | 10 | Specialist engineering playbooks |
 | **Human-Centered Modules** | 3 | Design quality and product experience |
 | **Engineering Domains** | 7 | Languages, compilers, OS, browsers, databases, networks, blockchain |
-| **Repository Structure** | Modular | Single entry point, internal references |
-| **Agent Compatibility** | Universal | Claude Code, OpenCode, project-local |
+| **Supported Agents** | 8 | Antigravity, Claude Code, Codex, Cursor, Copilot, OpenCode, Gemini CLI, Windsurf |
+| **Repository Structure** | Modular | Single entry point, internal references, mirrored skill trees |
 
 ---
 
@@ -100,6 +100,16 @@ The Master Skill:
 4. Delivers specifications, implementations, tests, and documentation
 
 **You do not manually select individual specialist modules.** The Master Skill orchestrates them automatically.
+
+### Canonical skill trees (100% SHA-256 parity)
+
+| Tree | Path |
+|------|------|
+| Primary | `.claude/skills/developer-systems-studio/SKILL.md` |
+| Mirror | `.agents/skills/developer-systems-studio/SKILL.md` |
+
+Both trees are kept byte-for-byte identical (normalized SHA-256). Verify with:
+`python scripts/validate_pack.py`.
 
 ### Verification
 
@@ -420,12 +430,53 @@ Applied throughout development, not as final decoration.
 ### Prerequisites
 
 Developer Systems Studio is an agent skill system. You need:
-- **Claude Code** or **OpenCode** (or compatible coding agent)
+- A compatible coding agent (Antigravity, Claude Code, OpenAI Codex, Cursor, VS Code GitHub Copilot, OpenCode, Gemini CLI, or Windsurf)
 - Target system development environment (language toolchains, build tools)
 
-### Project-Local Installation
+### Multi-Agent Installation
 
-Copy the Master Skill into your project:
+Install the skill globally for one or all supported agents using the provided installers.
+
+**One-command global install (all 8 agents):**
+
+Unix/macOS/WSL:
+```bash
+./install-global-unix.sh --target all
+```
+
+Windows PowerShell:
+```powershell
+.\install-global-windows.ps1 -Target all
+```
+
+**Single-agent examples:**
+
+```bash
+./install-global-unix.sh --target antigravity
+./install-global-unix.sh --target cursor
+./install-global-unix.sh --target vscode
+./install-global-unix.sh --dry-run        # preview without modifying files
+./install-global-unix.sh --uninstall      # remove installed skill folder
+```
+
+**Installer flags:** `--target <name>` (or positional), `--dry-run`, `--uninstall`, `--help`/`-h`.
+
+### Supported agents and global install paths
+
+| Agent | Global install path |
+|-------|---------------------|
+| Google Antigravity | `$HOME/.gemini/antigravity/skills/developer-systems-studio` |
+| Claude Code | `$HOME/.claude/skills/developer-systems-studio` |
+| OpenAI Codex | `$HOME/.codex/skills/developer-systems-studio` |
+| Cursor | `$HOME/.cursor/skills/developer-systems-studio` |
+| VS Code GitHub Copilot | `$HOME/.copilot/skills/developer-systems-studio` |
+| OpenCode | `$HOME/.config/opencode/skills/developer-systems-studio` |
+| Gemini CLI | `$HOME/.gemini/skills/developer-systems-studio` |
+| Windsurf | `$HOME/.codeium/windsurf/skills/developer-systems-studio` |
+
+### Project-local installation
+
+Copy the Master Skill into your project (works with any agent that reads `.claude/skills/`):
 
 ```bash
 # From your project directory
@@ -433,7 +484,7 @@ mkdir -p .claude/skills
 cp -r /path/to/developer-systems-studio/.claude/skills/developer-systems-studio .claude/skills/
 ```
 
-Verify the skill appears in your agent's skill list.
+The mirrored `.agents/skills/developer-systems-studio/` tree is kept at 100% SHA-256 parity with the `.claude` tree.
 
 ### Basic Usage
 
@@ -459,50 +510,6 @@ The Master Skill will:
 3. Guide architecture design
 4. Coordinate implementation
 5. Deliver tests and documentation
-
----
-
-## Claude Code Installation
-
-### Using Claude Code CLI
-
-```bash
-# Clone repository
-git clone https://github.com/TheMamunZx/developer-systems-studio.git
-
-# Navigate to directory
-cd developer-systems-studio
-
-# Copy skill to Claude Code config (adjust path based on your installation)
-mkdir -p ~/.claude/skills
-cp -r .claude/skills/developer-systems-studio ~/.claude/skills/
-```
-
-### Using Claude Code Desktop/Web
-
-1. Clone or download this repository
-2. Copy `.claude/skills/developer-systems-studio/` to your project's `.claude/skills/` directory
-3. Invoke with `/developer-systems-studio`
-
----
-
-## OpenCode Installation
-
-### Project-Level Installation
-
-```bash
-# From your project root
-mkdir -p .claude/skills
-cp -r /path/to/developer-systems-studio/.claude/skills/developer-systems-studio .claude/skills/
-```
-
-### Global Installation
-
-Consult OpenCode documentation for global skill installation paths, which vary by OpenCode version and configuration.
-
-### Verification
-
-Check skill appears in your agent's available skill listing before relying on it.
 
 ---
 
@@ -536,7 +543,7 @@ Developer Systems Studio provides engineering workflows for these languages and 
 - Dynamic analysis (Valgrind, AddressSanitizer)
 - Profiling tools (perf, Instruments, gprof)
 
-**Important:** The system provides engineering guidance and workflows. Actual tool availability depends on your development environment. Never claims tools are configured unless verified.
+**Important:** The system provides engineering guidance and workflows. Actual tool availability depends on your development environment. Never claim tools are configured unless verified.
 
 ---
 
@@ -641,70 +648,28 @@ Partial completion explicitly stated with evidence.
 ### Validation Workflow
 
 ```bash
-# Example validation commands (project-specific)
-python scripts/validate_pack.py          # Repository structure validation
-make test                                # Unit and integration tests
-make fuzz                                # Fuzzing campaign
-make bench                               # Performance benchmarks
+# Validate repository structure, references, and basic integrity
+python scripts/validate_pack.py
+
+# Run smoke tests
+python -m unittest discover -s tests -v
+
+# Scaffold a new project
+python scripts/new_project.py --name my-project
 ```
 
 Actual test commands depend on project build system.
 
----
-
-## Security and Reliability
-
-### Security Considerations
-
-**Input Validation**
-- Parser input sanitization
-- Protocol message validation
-- SQL injection prevention
-- Command injection prevention
-
-**Memory Safety**
-- Buffer overflow prevention
-- Use-after-free elimination
-- Memory leak detection
-- Safe pointer management
-
-**Isolation and Sandboxing**
-- Process isolation
-- Capability-based security
-- Least privilege principles
-- Resource limits
-
-**Cryptographic Security**
-- Secure key management
-- Proper algorithm selection
-- Constant-time implementations
-- Certificate validation
-
-### Reliability Patterns
-
-- Graceful error handling
-- Failure recovery mechanisms
-- Resource cleanup
-- State consistency verification
-- Idempotent operations where applicable
-
-**No security or correctness claims without actual testing and verification.**
-
----
-
-## Build and Deployment
-
 ### Repository Validation
 
-```bash
-# Validate repository structure, references, and basic integrity
-python scripts/validate_pack.py
-```
-
-Checks:
-- Master Skill presence and frontmatter
+`python scripts/validate_pack.py` checks:
+- Master Skill presence and frontmatter on both skill trees
 - Expected reference file existence
-- Basic link integrity
+- 100% normalized SHA-256 mirror parity between `.claude` and `.agents` trees
+- `skill-manifest.json` structure (version, modules, templates, supported agents)
+- Playbook hygiene (one H1 per file, no phantom `Coordinate with:` references)
+- Code-block-aware local Markdown link integrity
+- Installer presence and LF line endings
 - Accidental secret detection
 
 **Does not prove provider/API availability or production behavior.**
@@ -713,10 +678,11 @@ Checks:
 
 ```bash
 # Scaffold new developer systems project
-python scripts/new_project.py --name my-project --type compiler
-```
+python scripts/new_project.py --name my-project
 
-Adjust based on actual script capabilities.
+# Skip copying templates
+python scripts/new_project.py --name my-project --no-templates
+```
 
 ---
 
@@ -813,7 +779,7 @@ Typical project deliverables:
 A: No. This is an agent skill system that guides engineering workflows. You implement actual systems with the agent's guidance.
 
 **Q: Can I use this without Claude Code or OpenCode?**  
-A: The skill format is designed for compatible coding agents. Manual reference reading is possible but loses coordination benefits.
+A: Yes. The skill works with all 8 supported agents (Antigravity, Claude Code, OpenAI Codex, Cursor, VS Code GitHub Copilot, OpenCode, Gemini CLI, Windsurf). Manual reference reading is possible but loses coordination benefits.
 
 **Q: Which specialist module should I invoke?**  
 A: Invoke only the Master Skill (`developer-systems-studio`). It coordinates specialist modules automatically.
@@ -825,7 +791,7 @@ A: No. All outputs require review, testing, and validation. Security and correct
 A: Yes. Fork the repository and modify `references/` files. Update `skill-manifest.json` accordingly.
 
 **Q: What license governs this repository?**  
-A: Check repository license file. Specialist modules are internal references, not separate products.
+A: MIT License. See [`LICENSE`](./LICENSE).
 
 ---
 
@@ -837,7 +803,11 @@ A: Check repository license file. Specialist modules are internal references, no
 - **[AGENTS.md](./AGENTS.md)** — Agent operating guide
 - **[CONSOLIDATION_MAP.md](./CONSOLIDATION_MAP.md)** — Module organization
 - **[CHANGELOG.md](./CHANGELOG.md)** — Version history
+- **[CONTRIBUTING.md](./CONTRIBUTING.md)** — Contributor guide
+- **[CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)** — Community code of conduct
+- **[SECURITY.md](./SECURITY.md)** — Security policy
 - **[skill-manifest.json](./skill-manifest.json)** — Repository metadata
+- **[LICENSE](./LICENSE)** — MIT License
 
 ### Specialist Module References
 
@@ -910,18 +880,37 @@ developer-systems-studio/
 │           │   └── product-experience-engineer.md
 │           ├── templates/                   # Project templates
 │           │   ├── decision-log.md
-│           │   └── delivery-report.md
+│           │   ├── delivery-report.md
+│           │   └── project-brief.yaml
 │           └── scripts/                     # Module-specific utilities
+├── .agents/
+│   └── skills/
+│       └── developer-systems-studio/        # Mirror of .claude tree (100% SHA-256 parity)
 ├── assets/
 │   └── developer-systems-studio-banner.png  # Repository banner
 ├── scripts/
 │   ├── validate_pack.py                     # Repository validation
 │   └── new_project.py                       # Project scaffolding
+├── tests/
+│   └── test_smoke.py                        # Stdlib smoke tests
+├── .github/
+│   ├── workflows/
+│   │   └── ci.yml                           # GitHub Actions CI
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.md
+│   │   └── feature_request.md
+│   └── PULL_REQUEST_TEMPLATE.md
+├── install-global-unix.sh                   # Unix global installer (executable)
+├── install-global-windows.ps1               # Windows global installer
+├── LICENSE                                  # MIT License
 ├── README.md                                # This file
 ├── README_BN.md                             # Bengali documentation
 ├── AGENTS.md                                # Agent operating guide
 ├── CHANGELOG.md                             # Version history
 ├── CONSOLIDATION_MAP.md                     # Module organization
+├── CONTRIBUTING.md                          # Contributor guide
+├── CODE_OF_CONDUCT.md                       # Community code of conduct
+├── SECURITY.md                              # Security policy
 └── skill-manifest.json                      # Repository metadata
 ```
 
@@ -962,19 +951,21 @@ developer-systems-studio/
 
 ### Contributing
 
-Keep Master Skill as sole discoverable entry point. Add specialist knowledge as internal references unless exposing new independent skill is deliberate decision.
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full contributor guide. Keep the Master Skill as the sole discoverable entry point. Add specialist knowledge as internal references unless exposing a new independent skill is a deliberate decision.
 
 When adding modules:
 1. Create reference file in `references/` directory
-2. Update `SKILL.md` internal reference map
-3. Update `skill-manifest.json` module list
-4. Run `python scripts/validate_pack.py`
-5. Update this README with new module documentation
+2. Mirror to `.agents/skills/developer-systems-studio/references/`
+3. Update `SKILL.md` internal reference map and task-to-module routing matrix
+4. Update `skill-manifest.json` module list
+5. Run `python scripts/validate_pack.py`
+6. Confirm 100% SHA-256 parity between `.claude` and `.agents` skill trees
+7. Update this README with new module documentation
 
 ### Maintenance
 
 - Update specialist modules for new patterns and best practices
-- Maintain compatibility with Claude Code and OpenCode updates
+- Maintain compatibility with all 8 supported agent updates
 - Keep external resource links current
 - Document breaking changes in CHANGELOG.md
 

@@ -1,4 +1,4 @@
-# Internal module: operating-system-engineer
+## Internal module: operating-system-engineer
 
 > Adapted from the original `operating-system-engineer` engineering playbook. This file is an internal reference, not a separately discoverable skill.
 
@@ -33,14 +33,13 @@ Subsystem design, build instructions, emulator test plan, known limitations.
 ## Quality gates
 Work remains isolated in an emulator/VM; build and boot steps are reproducible.
 
+## Verification & quality gates
+- Conformance test suites: subsystem interface contract exercised in the emulator/VM; boot output and serial logs reproducible across runs.
+- Fuzzing/property-based tests: syscall and driver input fuzzing with malformed buffers; failure paths must not panic or corrupt state.
+- Sanitizers: kernel/KASAN and UBSan where the toolchain supports them; Miri-style checks for unsafe logic in host test harnesses.
+- Deterministic benchmarks: scheduler latency, context-switch cost, and allocator throughput on fixed workloads; regressions blocked.
+- Memory invariants: page-table consistency, no double-free or use-after-free in the physical allocator, defined out-of-memory behavior.
+- Crash recovery: injected panics and crashes followed by emulator reset; safe recovery path verified and documented.
+
 ## Handoffs and collaboration
 Coordinate with: compiler-engineer, network-protocol-engineer, database-internals-engineer. Load another skill only when its distinct responsibility is needed. Keep the boundary between this skill and collaborators explicit.
-
-## Operating rules
-- Inspect the existing project instructions, code, configuration, and conventions before proposing changes.
-- Do not invent tools, APIs, model IDs, capabilities, test results, citations, or completed artifacts. Verify them.
-- Prefer the smallest maintainable implementation that satisfies the stated requirements.
-- Preserve existing working behavior; identify breaking changes and migration needs before making them.
-- Protect credentials and personal data. Use environment variables or a secret manager; never put secrets in source files, prompts, logs, or generated examples.
-- Ask for approval before paid services, production changes, external publication, destructive actions, or large batch jobs.
-- Report exactly what changed, what was tested, test results, and what remains unverified.

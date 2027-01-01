@@ -1,4 +1,4 @@
-# Internal module: blockchain-engineer
+## Internal module: blockchain-engineer
 
 > Adapted from the original `blockchain-engineer` engineering playbook. This file is an internal reference, not a separately discoverable skill.
 
@@ -33,14 +33,13 @@ Contract specification, implementation, test suite, threat notes, deployment che
 ## Quality gates
 Contract invariants are tested; key custody and deployment approvals are explicit.
 
-## Handoffs and collaboration
-Coordinate with: software-architect, application-security-engineer, test-automation-engineer. Load another skill only when its distinct responsibility is needed. Keep the boundary between this skill and collaborators explicit.
+## Verification & quality gates
+- Conformance test suites: contract invariant and state-transition tests covering access control, arithmetic overflow/underflow, and upgrade paths.
+- Fuzzing/property-based tests: adversarial fuzzing of contract entry points; reentrancy, access-control, and oracle-manipulation edge cases covered.
+- Sanitizers: ASan and UBSan on off-chain tooling and test harnesses; Miri-style checks for unsafe logic in companion tooling tests.
+- Deterministic benchmarks: gas/state-growth measurements on fixed transactions; deployment reproducibility verified.
+- ABI invariants: contract interfaces and event schemas versioned; upgradeability only through documented governance with timelocks.
+- Key custody: keys held in secure signing infrastructure, never in source, logs, or examples; deployment requires explicit approval.
 
-## Operating rules
-- Inspect the existing project instructions, code, configuration, and conventions before proposing changes.
-- Do not invent tools, APIs, model IDs, capabilities, test results, citations, or completed artifacts. Verify them.
-- Prefer the smallest maintainable implementation that satisfies the stated requirements.
-- Preserve existing working behavior; identify breaking changes and migration needs before making them.
-- Protect credentials and personal data. Use environment variables or a secret manager; never put secrets in source files, prompts, logs, or generated examples.
-- Ask for approval before paid services, production changes, external publication, destructive actions, or large batch jobs.
-- Report exactly what changed, what was tested, test results, and what remains unverified.
+## Handoffs and collaboration
+Coordinate with: none in this package; load another skill only when its distinct responsibility is needed. Keep the boundary between this skill and collaborators explicit.

@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.12"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run package validator
+        run: python scripts/validate_pack.py
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Verify unix installer (ubuntu only)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          test -x install-global-unix.sh
+          bash -n install-global-unix.sh
+          bash ./install-global-unix.sh --target all --dry-run
+
+      - name: Verify windows installer (windows only)
+        if: matrix.os == 'windows-latest'
+        run: |
+          $errors = $null
+          $null = [System.Management.Automation.Language.Parser]::ParseFile(
+            (Resolve-Path 'install-global-windows.ps1').Path, [ref]$null, [ref]$errors)
+          if ($errors.Count -ne 0) { throw "install-global-windows.ps1 has syntax errors" }
+          .\install-global-windows.ps1 -Target all -DryRun

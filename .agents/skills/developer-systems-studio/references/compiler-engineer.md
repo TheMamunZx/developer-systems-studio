@@ -1,4 +1,4 @@
-# Internal module: compiler-engineer
+## Internal module: compiler-engineer
 
 > Adapted from the original `compiler-engineer` engineering playbook. This file is an internal reference, not a separately discoverable skill.
 
@@ -33,14 +33,13 @@ Compiler pipeline, AST/IR specification, implementation, diagnostics, test corpu
 ## Quality gates
 Compiler stages are testable and invalid programs produce useful diagnostics.
 
-## Handoffs and collaboration
-Coordinate with: programming-language-engineer, test-automation-engineer, operating-system-engineer. Load another skill only when its distinct responsibility is needed. Keep the boundary between this skill and collaborators explicit.
+## Verification & quality gates
+- Conformance test suites: accepted/rejected input corpus per language version; semantics-preserving optimizations only with semantic-equivalence tests.
+- Fuzzing/property-based tests: differential fuzzing of parser, AST/IR round-trips, and code generation against an interpreter reference; invalid programs never crash the compiler.
+- Sanitizers: build and run the compiler and generated-code test harness under ASan, UBSan, and TSan; zero findings.
+- Deterministic benchmarks: compile time, generated code size, and runtime performance measured on fixed benchmark programs; regressions require a documented tradeoff.
+- ABI invariants: calling convention, symbol visibility, and data layout stable across releases; breaking changes documented with migration notes.
+- Diagnostics: every invalid program produces a located, actionable diagnostic; no internal compiler errors on fuzz input.
 
-## Operating rules
-- Inspect the existing project instructions, code, configuration, and conventions before proposing changes.
-- Do not invent tools, APIs, model IDs, capabilities, test results, citations, or completed artifacts. Verify them.
-- Prefer the smallest maintainable implementation that satisfies the stated requirements.
-- Preserve existing working behavior; identify breaking changes and migration needs before making them.
-- Protect credentials and personal data. Use environment variables or a secret manager; never put secrets in source files, prompts, logs, or generated examples.
-- Ask for approval before paid services, production changes, external publication, destructive actions, or large batch jobs.
-- Report exactly what changed, what was tested, test results, and what remains unverified.
+## Handoffs and collaboration
+Coordinate with: programming-language-engineer, operating-system-engineer. Load another skill only when its distinct responsibility is needed. Keep the boundary between this skill and collaborators explicit.

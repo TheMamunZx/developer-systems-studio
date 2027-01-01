@@ -1,4 +1,4 @@
-# Internal module: browser-engineer
+## Internal module: browser-engineer
 
 > Adapted from the original `browser-engineer` engineering playbook. This file is an internal reference, not a separately discoverable skill.
 
@@ -8,7 +8,7 @@
 Implement or analyze navigation, document rendering, networking, storage, and browser security boundaries.
 
 ## Use this skill when
-Use this skill when the task materially requires: uRL handling, parsing, DOM, layout, rendering, networking, storage, sandboxing, and accessibility.
+Use this skill when the task materially requires: URL handling, parsing, DOM, layout, rendering, networking, storage, sandboxing, and accessibility.
 
 ## Scope
 URL handling, parsing, DOM, layout, rendering, networking, storage, sandboxing, and accessibility.
@@ -33,14 +33,13 @@ Browser architecture, component implementation, compatibility tests, threat boun
 ## Quality gates
 Security boundaries are explicit and standards claims are verified against test suites.
 
-## Handoffs and collaboration
-Coordinate with: software-architect, frontend-engineer, network-protocol-engineer, application-security-engineer. Load another skill only when its distinct responsibility is needed. Keep the boundary between this skill and collaborators explicit.
+## Verification & quality gates
+- Conformance test suites: standards test suites for parsing, DOM, layout, rendering, networking, and storage, with documented pass rates and known gaps.
+- Fuzzing/property-based tests: malformed HTML/CSS/script input fuzzing; layout and paint must never crash or leak memory on adversarial content.
+- Sanitizers: ASan, UBSan, and TSan on the renderer and network stack; Miri-style checks for unsafe bindings in test harnesses.
+- Deterministic benchmarks: navigation, layout, and paint timing on fixed pages; memory growth bounded across reloads and navigations.
+- Memory/safety invariants: origin isolation enforced, no cross-origin data leaks, no use-after-free in the DOM tree.
+- Security boundaries: sandboxing, permission prompts, safe downloads, and same-origin/CSP policy verified; unsupported features documented in the threat model.
 
-## Operating rules
-- Inspect the existing project instructions, code, configuration, and conventions before proposing changes.
-- Do not invent tools, APIs, model IDs, capabilities, test results, citations, or completed artifacts. Verify them.
-- Prefer the smallest maintainable implementation that satisfies the stated requirements.
-- Preserve existing working behavior; identify breaking changes and migration needs before making them.
-- Protect credentials and personal data. Use environment variables or a secret manager; never put secrets in source files, prompts, logs, or generated examples.
-- Ask for approval before paid services, production changes, external publication, destructive actions, or large batch jobs.
-- Report exactly what changed, what was tested, test results, and what remains unverified.
+## Handoffs and collaboration
+Coordinate with: network-protocol-engineer. Load another skill only when its distinct responsibility is needed. Keep the boundary between this skill and collaborators explicit.
