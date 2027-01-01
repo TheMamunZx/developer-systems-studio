@@ -225,13 +225,19 @@ def check_manifest(errors, add):
         if extra:
             errors.append(f"skill-manifest.json: unexpected supported_agents: {extra}")
 
-    # All internal_modules and templates must exist in both trees.
+    # All internal_modules must exist under references/ in both trees.
+    # All templates must exist at tree/templates/ in both trees.
     for tree in [ROOT / ".claude" / "skills" / MASTER, ROOT / ".agents" / "skills" / MASTER]:
         if not tree.is_dir():
             continue
-        for rel in modules + TEMPLATES:
-            if not (tree / rel).is_file():
-                errors.append(f"skill-manifest.json: {rel} missing in {tree.relative_to(ROOT)}")
+        for mod in modules:
+            if not (tree / "references" / mod).is_file():
+                errors.append(
+                    f"skill-manifest.json: references/{mod} missing in {tree.relative_to(ROOT)}"
+                )
+        for tpl in TEMPLATES:
+            if not (tree / tpl).is_file():
+                errors.append(f"skill-manifest.json: {tpl} missing in {tree.relative_to(ROOT)}")
 
 
 def check_playbook_hygiene(errors, add):
@@ -249,9 +255,14 @@ def check_playbook_hygiene(errors, add):
                 )
             # Coordinate with: modules must exist in references/.
             for m in re.finditer(r"(?im)^\s*Coordinate with:\s*(.*)$", text):
-                referenced = [x.strip() for x in re.split(r",", m.group(1)) if x.strip()]
+                clause = re.split(r"[.;]", m.group(1), maxsplit=1)[0].strip()
+                if not clause or clause.lower().startswith("none"):
+                    continue
+                referenced = [
+                    x.strip().strip("`") for x in re.split(r",", clause) if x.strip()
+                ]
                 for mod in referenced:
-                    if mod and mod not in existing_modules:
+                    if mod not in existing_modules:
                         errors.append(
                             f"{md.relative_to(ROOT)}: 'Coordinate with:' references unknown module '{mod}'"
                         )
